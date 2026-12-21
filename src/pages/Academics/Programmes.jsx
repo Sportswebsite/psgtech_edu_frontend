@@ -8,7 +8,7 @@ import {
   LEVELS,
   PROGRAMME_CATEGORIES,
   programmesByCategory,
-} from "./Programmesdata.js";
+} from "../../data/Programmesdata.js";
 
 const reveal = {
   initial: { opacity: 0, y: 24 },

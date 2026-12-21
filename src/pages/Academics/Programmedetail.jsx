@@ -2,7 +2,7 @@ import React from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import Header from "../../components/Header.jsx";
-import { LEVELS, getProgramme, getProgrammeDegree } from "./Programmesdata.js";
+import { LEVELS, getProgramme, getProgrammeDegree } from "../../data/Programmesdata.js";
 
 /**
  * ProgrammeDetail.jsx — reached at /academics/programmes/:slug from
