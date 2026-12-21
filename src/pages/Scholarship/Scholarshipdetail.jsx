@@ -1,8 +1,9 @@
 import React from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import Header from "../../components/Header.jsx";
-import { getScholarship } from "./Scholarshipsdata.js";
+import { getScholarship } from "../../data/Scholarshipsdata.js";
 
 /**
  * ScholarshipDetail.jsx — reached at /academics/scholarships/:slug
@@ -44,7 +45,14 @@ export default function ScholarshipDetail() {
     );
   }
 
-  const hasItems = scholarship.items && scholarship.items.length > 0;
+  const items = scholarship.items || [];
+  const resourceItems = items.filter((item) => item.href);
+  const informationItems = items.filter(
+    (item) => !item.href && (item.label || item.description)
+  );
+  const directHref = scholarship.href || scholarship.link;
+  const hasContent =
+    resourceItems.length > 0 || informationItems.length > 0 || directHref;
 
   return (
     <div className="font-body text-ink bg-paper min-h-screen">
@@ -53,14 +61,16 @@ export default function ScholarshipDetail() {
       {/* Banner */}
       <section className="relative">
         <div className="relative h-[38vh] min-h-20 max-h-100 w-full overflow-hidden bg-ink">
-          <motion.img
-            src={scholarship.banner}
-            alt={scholarship.name}
-            className="absolute inset-0 h-full w-full object-cover"
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 0.6, scale: 1 }}
-            transition={{ duration: 1, ease: "easeOut" }}
-          />
+          {scholarship.banner && (
+            <motion.img
+              src={scholarship.banner}
+              alt={scholarship.name}
+              className="absolute inset-0 h-full w-full object-cover"
+              initial={{ opacity: 0, scale: 1.05 }}
+              animate={{ opacity: 0.6, scale: 1 }}
+              transition={{ duration: 1, ease: "easeOut" }}
+            />
+          )}
           <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/70 to-ink/30" />
           <div className="relative z-10 h-full max-w-250 mx-auto px-4 lg:px-8 flex flex-col justify-end pb-10">
             <p className="text-[12px] uppercase tracking-widest text-white/55 mb-3">
@@ -102,31 +112,64 @@ export default function ScholarshipDetail() {
         )}
 
         <motion.div {...reveal}>
-          {hasItems ? (
-            <div className="grid sm:grid-cols-2 gap-4">
-              {scholarship.items.map((item, index) => (
+          {hasContent ? (
+            <div className="grid gap-4 sm:grid-cols-2">
+              {resourceItems.map((item) => (
                 <a
-                  key={index}
+                  key={`${item.href}-${item.label}`}
                   href={item.href}
                   target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-center justify-between gap-4 px-5 py-4 bg-white border border-line transition-colors duration-150 hover:border-gold hover:bg-cream"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-4 rounded-xl border border-line bg-white px-5 py-4 transition-colors duration-150 hover:border-gold hover:bg-cream"
                 >
-                  <span className="text-[14.5px] font-semibold text-ink/85 group-hover:text-ink">
-                    {item.label}
+                  <span className="min-w-0">
+                    <span className="block text-[14.5px] font-semibold text-ink/85 group-hover:text-ink">
+                      {item.label}
+                    </span>
+                    {item.description && (
+                      <span className="mt-1 block text-sm leading-6 text-ink/60">
+                        {item.description}
+                      </span>
+                    )}
                   </span>
-                  <svg
-                    viewBox="0 0 16 16"
-                    className="h-4 w-4 flex-none fill-none stroke-current stroke-[1.5] text-gold opacity-0 -translate-x-1 transition-all duration-150 group-hover:opacity-100 group-hover:translate-x-0"
-                  >
-                    <path
-                      d="M3 8h10M9 4l4 4-4 4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <ArrowUpRight aria-hidden="true" size={17} className="text-gold" />
                 </a>
               ))}
+
+              {informationItems.map((item) => (
+                <article
+                  key={item.label}
+                  className="rounded-xl border border-line bg-white px-5 py-4"
+                >
+                  {item.label && (
+                    <h2 className="text-[14.5px] font-semibold text-ink">
+                      {item.label.trim()}
+                    </h2>
+                  )}
+                  {item.description && (
+                    <p className="mt-2 text-sm leading-6 text-ink/65">
+                      {item.description}
+                    </p>
+                  )}
+                </article>
+              ))}
+
+              {directHref && (
+                <a
+                  href={directHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-4 rounded-xl border border-line bg-white px-5 py-4 font-semibold text-ink/85 transition-colors hover:border-gold hover:bg-cream"
+                >
+                  <span>
+                    {scholarship.linkLabel ||
+                      (scholarship.href
+                        ? "Visit scholarship website"
+                        : "Open scholarship resource")}
+                  </span>
+                  <ArrowUpRight aria-hidden="true" size={17} className="text-gold" />
+                </a>
+              )}
             </div>
           ) : (
             <p className="text-[15.5px] leading-[1.85] text-ink/55 italic">
@@ -136,23 +179,24 @@ export default function ScholarshipDetail() {
           )}
         </motion.div>
 
-        {/* Detailing image break */}
-        <motion.figure {...reveal} className="mt-14 relative overflow-hidden">
-          <img
-            src={scholarship.detail}
-            alt={`${scholarship.name} — documentation`}
-            className="w-full h-65 sm:h-85 object-cover"
-          />
-          <div className="absolute inset-0 bg-linear-to-t from-ink/75 via-ink/10 to-transparent" />
-          <figcaption className="absolute bottom-5 left-5 flex flex-col text-white">
-            <span className="text-[11px] uppercase tracking-[0.14em] text-white/70">
-              Scholarships
-            </span>
-            <strong className="font-display text-[20px] font-medium">
-              {scholarship.name}
-            </strong>
-          </figcaption>
-        </motion.figure>
+        {scholarship.detail && (
+          <motion.figure {...reveal} className="mt-14 relative overflow-hidden">
+            <img
+              src={scholarship.detail}
+              alt={`${scholarship.name} — documentation`}
+              className="w-full h-65 sm:h-85 object-cover"
+            />
+            <div className="absolute inset-0 bg-linear-to-t from-ink/75 via-ink/10 to-transparent" />
+            <figcaption className="absolute bottom-5 left-5 flex flex-col text-white">
+              <span className="text-[11px] uppercase tracking-[0.14em] text-white/70">
+                Scholarships
+              </span>
+              <strong className="font-display text-[20px] font-medium">
+                {scholarship.name}
+              </strong>
+            </figcaption>
+          </motion.figure>
+        )}
 
         <div className="mt-14">
           <Link
