@@ -71,6 +71,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         <Route path="/exams" element={<Exams />} />
         <Route path="/exams/:section" element={<Exams />} />
         <Route path="/academicdepartments" element={<AcademicDepartments />} />
+        <Route path="/departments" element={<Departments />} />
         <Route path="/departments/:slug/reports/:reportId" element={<Reports />} />
         <Route path="/departments/:slug/reports" element={<Reports />} />
         <Route path="/departments/:slug" element={<Department />} />

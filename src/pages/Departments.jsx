@@ -247,7 +247,7 @@ export default function Departments() {
                       <GraduationCapIcon />
                     </motion.span>
                   </div>
-
+  
                   {/* Body */}
                   <div className="flex flex-1 flex-col px-6 pt-5 pb-4 text-center">
                     <h2 className="font-display text-[14px] font-bold uppercase tracking-[0.04em] text-ink">

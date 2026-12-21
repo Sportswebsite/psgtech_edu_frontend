@@ -285,430 +285,77 @@ export default function Department() {
   const activeSection = sections[tab];
 
   return (
-    <PageShell>
-      {/* Banner — gallery + breadcrumb/badge/title overlay, same
-          layout as ProgrammeDetail's banner */}
-      <section className="relative">
-        <div className="relative h-[46vh] min-h-20 max-h-120 w-full overflow-hidden bg-ink">
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={current.url}
-              src={assetUrl(current.url)}
-              onError={() => setSlide((slide + 1) % gallery.length)}
-              alt={current.label || `${dept.name} event`}
-              initial={{ opacity: 0, scale: 1.05 }}
-              animate={{ opacity: 0.78, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          </AnimatePresence>
-          <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/55 to-ink/15" />
+    <>
+    <Header/>
+      <section className="relative overflow-hidden bg-white px-5 py-16 sm:px-8 lg:py-24">
+        <div className="relative mx-auto max-w-7xl">
 
-          {dept.establishedYear && (
-            <span className="absolute top-6 right-4 lg:right-8 z-10 text-[11px] font-bold uppercase tracking-widest text-ink bg-gold-bright px-3 py-1.5 shadow-md">
-              Est. {dept.establishedYear}
-            </span>
-          )}
+          {/* BLACK DECORATIVE RECTANGLE */}
+          <div className="absolute left-0 top-0 h-20 w-36 bg-white sm:h-24 sm:w-48" />
 
-          {gallery.length > 1 && (
-            <>
-              <button
-                onClick={() =>
-                  setSlide((slide - 1 + gallery.length) % gallery.length)
-                }
-                aria-label="Previous image"
-                className="absolute left-3 top-1/2 -translate-y-1/2 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink shadow-md transition-colors duration-150 hover:bg-gold hover:text-white"
-              >
-                ‹
-              </button>
-              <button
-                onClick={() => setSlide((slide + 1) % gallery.length)}
-                aria-label="Next image"
-                className="absolute right-3 top-1/2 -translate-y-1/2 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink shadow-md transition-colors duration-150 hover:bg-gold hover:text-white"
-              >
-                ›
-              </button>
-              <div className="absolute top-6 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5">
-                {gallery.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setSlide(i)}
-                    aria-label={`Go to image ${i + 1}`}
-                    className={`h-1.5 rounded-full transition-all duration-200 ${i === slide % gallery.length ? "w-6 bg-gold-bright" : "w-1.5 bg-white/70"}`}
-                  />
-                ))}
-              </div>
-            </>
-          )}
-
-          <div className="relative z-10 h-full max-w-250 mx-auto px-4 lg:px-8 flex flex-col justify-end pb-10">
-            <p className="text-[12px] uppercase tracking-widest text-white/55 mb-3">
-              <a href="/" className="hover:text-gold-bright transition-colors">
-                Home
-              </a>
-              <span className="mx-2">/</span>
-              <a
-                href="/departments"
-                className="hover:text-gold-bright transition-colors"
-              >
-                Departments
-              </a>
-              <span className="mx-2">/</span>
-              <span className="text-white/85">{dept.name}</span>
-            </p>
-            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-gold-bright">
-              <i className="h-1.5 w-1.5 rounded-full bg-gold-bright shadow-[0_0_0_4px_rgba(101,177,229,0.18)]" />
-              Department
-            </span>
-            <h1 className="mt-3 font-display text-[30px] sm:text-[40px] font-semibold text-white leading-[1.05] max-w-2xl">
+          {/* SECTION HEADING */}
+          <div className="relative mb-12 max-w-4xl pt-10 sm:pt-12">
+            <h2 className="font-montserrat text-3xl font-bold leading-tight text-[#123B70] sm:text-4xl lg:text-5xl">
               Department of {dept.name}
-            </h1>
-            <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1.5 text-[13.5px] text-white/70">
-              <span className="flex items-center gap-1.5">
-                <PeopleIcon />
-                {programmes.length} Programmes
-              </span>
-              <span className="flex items-center gap-1.5">
-                <ChatIcon />
-                {announcements.length} Announcements
-              </span>
-              {dept.establishedYear && (
-                <span className="flex items-center gap-1.5">
-                  <CalendarIcon />
-                  Established {dept.establishedYear}
-                </span>
-              )}
+            </h2>
+
+            {/* <p className="mt-6 text-base leading-8 text-gray-600">
+              Excepteur sint occaecat cupidatat non proident, sunt in culpa
+              qui officia deserunt mollit anim id est laborum. Ut enim ad
+              minim veniam, quis nostrud exercitation ullamco laboris nisi
+              ut aliquip ex ea commodo consequat.
+            </p> */}
+          </div>
+
+          {/* MAIN CONTENT */}
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+
+            {/* LEFT CONTENT */}
+            <div className="lg:col-span-6">
+              <h3 className="font-montserrat text-2xl font-bold leading-snug text-gray-900 sm:text-3xl lg:text-4xl">
+                Aligned to the vision of the department - Stay Ahead and Be Relevant, the Department of Applied Mathematics and Computational Sciences has introduced 
+              </h3>
+
+              <p className="mt-6 text-base leading-8 text-gray-600">
+                Sample text. Click to select the Text Element.
+              </p>
+
+              <p className="mt-8 font-montserrat text-sm text-gray-500">
+                Image from{" "}
+                <a
+                  href="https://www.freepik.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-[#123B70] underline underline-offset-4 hover:text-[#287C9E]"
+                >
+                  Freepik
+                </a>
+              </p>
             </div>
+
+            {/* RIGHT IMAGE */}
+            <div className="flex justify-center lg:col-span-6 lg:justify-end">
+              <div className="relative">
+              <img
+                src="/assets/Department/AMCS/C3028.png"
+                alt="Professional woman smiling"
+                className="
+                  h-56 w-56
+                  rounded-full
+                  object-cover
+                  border border-[#a6bcff]
+                  shadow-[0px_8px_18px_2px_rgba(0,0,0,0.12)]
+                  sm:h-96 sm:w-96
+                  lg:h-[380px] lg:w-[350px]
+                "
+              />
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
+   </>
 
-      <div className="max-w-250 mx-auto px-4 lg:px-8 py-16 sm:py-24 space-y-16 sm:space-y-20">
-        {/* Profile tabs + content */}
-        <motion.section {...revealProps}>
-          <div role="tablist" className="flex flex-wrap items-center gap-3">
-            {sections.map((section, index) => (
-              <button
-                key={section.title}
-                role="tab"
-                aria-selected={tab === index}
-                onClick={() => setTab(index)}
-                className={`px-6 py-2.5 text-[13.5px] font-semibold uppercase tracking-wide transition-colors duration-150 ${
-                  tab === index
-                    ? "bg-ink text-white"
-                    : "bg-white text-ink/60 border border-line hover:border-gold hover:text-ink"
-                }`}
-              >
-                {section.title}
-              </button>
-            ))}
-            <a
-              href={`/departments/${slug}/reports`}
-              className="ml-auto text-[13.5px] font-semibold text-ink/50 hover:text-gold transition-colors duration-150"
-            >
-              Reports &rarr;
-            </a>
-          </div>
-          <div className="mt-7 max-w-[72ch] whitespace-pre-line text-[16.5px] leading-[1.9] text-ink/75">
-            {activeSection?.content}
-          </div>
-          {activeSection?.image?.url && (
-            <img
-              src={assetUrl(activeSection.image.url)}
-              alt={activeSection.title}
-              className="mt-5 w-full max-h-96 border border-line object-cover"
-            />
-          )}
-          {activeSection?.document?.url && (
-            <a
-              href={assetUrl(activeSection.document.url)}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-flex items-center gap-2 text-[13.5px] font-semibold text-gold hover:text-gold-bright transition-colors duration-150"
-            >
-              <DocumentIcon />
-              {activeSection.document.label || "View document"}
-            </a>
-          )}
-        </motion.section>
-
-        {/* Announcements */}
-        <motion.section {...revealProps} className="border border-line bg-white p-8 sm:p-10">
-          <BarHeading>Announcements</BarHeading>
-          {announcements.length ? (
-            <div className="mt-8 divide-y divide-line">
-              {announcements.map((item, index) => (
-                <a
-                  key={index}
-                  href={assetUrl(item.url)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-center gap-4 py-5 text-[15.5px] text-ink/75 transition-colors duration-150 hover:text-ink"
-                >
-                  <span className="grid h-10 w-10 flex-none place-items-center border border-line text-gold text-[16px] transition-colors duration-150 group-hover:bg-gold group-hover:text-white group-hover:border-gold">
-                    &#9635;
-                  </span>
-                  <span className="flex-1">
-                    {item.label || "Department document"}
-                  </span>
-                  <ArrowIcon className="h-4 w-4 flex-none fill-none stroke-current stroke-[1.5] text-gold opacity-0 -translate-x-1 transition-all duration-150 group-hover:opacity-100 group-hover:translate-x-0" />
-                </a>
-              ))}
-            </div>
-          ) : (
-            <p className="mt-4 text-[14px] text-ink/45">
-              No announcements have been published.
-            </p>
-          )}
-        </motion.section>
-
-        {/* HOD's Desk */}
-        <motion.section
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="border border-line bg-white p-8 sm:p-12"
-        >
-          <BarHeading>HOD&rsquo;s Desk</BarHeading>
-
-          <div className="mt-8 flex flex-col sm:flex-row items-center sm:items-start gap-8 sm:gap-10 text-center sm:text-left">
-            <div className="relative flex-none">
-              <motion.span
-                aria-hidden="true"
-                className="absolute inset-0 rounded-full bg-gold-bright/25"
-                animate={{ scale: [1, 1.25, 1], opacity: [0.5, 0, 0.5] }}
-                transition={{
-                  duration: 2.6,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              />
-              {dept.hod?.imageUrl && !hodImageFailed ? (
-                <motion.img
-                  src={assetUrl(dept.hod.imageUrl)}
-                  onError={() => setHodImageFailed(true)}
-                  alt={dept.hod.name}
-                  initial={{ scale: 0.8, opacity: 0 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.1, ease: "backOut" }}
-                  className="relative h-40 w-40 sm:h-44 sm:w-44 rounded-full object-cover border-4 border-white shadow-lg"
-                />
-              ) : (
-                <motion.div
-                  initial={{ scale: 0.8, opacity: 0 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.1, ease: "backOut" }}
-                  className="relative grid h-40 w-40 sm:h-44 sm:w-44 place-items-center rounded-full bg-cream text-[16px] font-semibold text-gold border-4 border-white shadow-lg"
-                >
-                  HOD
-                </motion.div>
-              )}
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.25 }}
-              className="min-w-0 max-w-[62ch]"
-            >
-              <p className="font-display text-[24px] sm:text-[28px] font-semibold text-ink leading-tight">
-                {dept.hod?.name || "Head of the Department"}
-              </p>
-              <p className="mt-1.5 text-[13.5px] font-semibold uppercase tracking-wide text-gold">
-                {dept.hod?.designation || "Head of Department"}
-              </p>
-              <p className="mt-5 whitespace-pre-line text-[16.5px] leading-[1.9] text-ink/70">
-                {dept.hod?.message ||
-                  "The Head of the Department's message will be published here."}
-              </p>
-            </motion.div>
-          </div>
-        </motion.section>
-
-        {/* Academic Programmes */}
-        {programmes.length > 0 && (
-          <motion.section {...revealProps} className="border border-line bg-white p-8 sm:p-10">
-            <BarHeading>Academic Programmes</BarHeading>
-            <ul className="mt-8 grid sm:grid-cols-2 gap-4">
-              {programmes.map((item, index) => (
-                <li
-                  key={index}
-                  className="flex items-start gap-3.5 border border-line bg-cream/40 p-5"
-                >
-                  <CheckBoxIcon className="mt-0.5 h-5 w-5 flex-none text-gold" />
-                  <div className="min-w-0">
-                    <span className="text-[15px] font-semibold text-ink">
-                      {item.name}
-                      {item.level ? ` (${item.level})` : ""}
-                    </span>
-                    <ItemAttachments item={item} />
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </motion.section>
-        )}
-
-        {/* Faculty */}
-        {faculty.length > 0 && (
-          <motion.section {...revealProps} className="border border-line bg-white p-8 sm:p-10">
-            <BarHeading>Faculty</BarHeading>
-            <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {faculty.map((member, index) => (
-                <article key={index} className="border border-line p-6">
-                  <div className="flex items-center gap-4">
-                    {member.image?.url ? (
-                      <img
-                        src={assetUrl(member.image.url)}
-                        alt={member.name}
-                        className="h-20 w-20 flex-none rounded-full object-cover border border-line"
-                      />
-                    ) : (
-                      <div className="grid h-20 w-20 flex-none place-items-center rounded-full bg-cream text-[15px] font-semibold text-gold">
-                        {member.name
-                          ? member.name
-                              .split(" ")
-                              .map((part) => part[0])
-                              .slice(0, 2)
-                              .join("")
-                          : "?"}
-                      </div>
-                    )}
-                    <div className="min-w-0">
-                      <p className="text-[16px] font-bold text-ink truncate">
-                        {member.name}
-                      </p>
-                      <p className="text-[13px] text-ink/50 truncate">
-                        {member.designation}
-                      </p>
-                    </div>
-                  </div>
-                  {member.qualification && (
-                    <p className="mt-4 text-[13px] text-ink/50">
-                      {member.qualification}
-                    </p>
-                  )}
-                  {member.email && (
-                    <a
-                      href={`mailto:${member.email}`}
-                      className="mt-2 flex items-center gap-1.5 text-[13px] font-medium text-gold hover:text-gold-bright transition-colors duration-150"
-                    >
-                      <MailIcon width={14} height={14} />
-                      {member.email}
-                    </a>
-                  )}
-                  {member.document?.url && (
-                    <a
-                      href={assetUrl(member.document.url)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-2.5 flex items-center gap-1.5 text-[13px] font-semibold text-gold hover:text-gold-bright transition-colors duration-150"
-                    >
-                      <DocumentIcon />
-                      {member.document.label || "View CV"}
-                    </a>
-                  )}
-                </article>
-              ))}
-            </div>
-          </motion.section>
-        )}
-
-        {/* Department highlights */}
-        {highlights.length > 0 && (
-          <motion.section {...revealProps} className="border border-line bg-white p-8 sm:p-12">
-            <BarHeading>Department Highlights</BarHeading>
-            <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {highlights.map((item, index) => (
-                <article key={index} className="border border-line p-6">
-                  {item.image?.url && (
-                    <img
-                      src={assetUrl(item.image.url)}
-                      alt={item.title}
-                      className="mb-4 h-48 w-full object-cover"
-                    />
-                  )}
-                  <p className="font-display text-[17px] font-semibold text-ink">
-                    {item.title}
-                  </p>
-                  <p className="mt-2 text-[14.5px] leading-relaxed text-ink/65">
-                    {item.description}
-                  </p>
-                  {item.document?.url && (
-                    <a
-                      href={assetUrl(item.document.url)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-3 flex items-center gap-1.5 text-[13px] font-semibold text-gold hover:text-gold-bright transition-colors duration-150"
-                    >
-                      <DocumentIcon />
-                      {item.document.label || "Learn more"}
-                    </a>
-                  )}
-                </article>
-              ))}
-            </div>
-          </motion.section>
-        )}
-
-        {/* Vision / Mission */}
-        {(dept.vision || dept.mission) && (
-          <motion.section {...revealProps} className="grid sm:grid-cols-2 gap-6">
-            {dept.vision && (
-              <article className="border border-line border-t-4 border-t-gold bg-white p-9 sm:p-10">
-                <h2 className="font-display text-[22px] font-semibold text-ink">
-                  Vision
-                </h2>
-                <p className="mt-5 whitespace-pre-line text-[16px] leading-[1.9] text-ink/70">
-                  {dept.vision}
-                </p>
-              </article>
-            )}
-            {dept.mission && (
-              <article className="border border-line border-t-4 border-t-gold bg-white p-9 sm:p-10">
-                <h2 className="font-display text-[22px] font-semibold text-ink">
-                  Mission
-                </h2>
-                <p className="mt-5 whitespace-pre-line text-[16px] leading-[1.9] text-ink/70">
-                  {dept.mission}
-                </p>
-              </article>
-            )}
-          </motion.section>
-        )}
-
-        {/* Contact */}
-        {(dept.contactEmail || dept.contactPhone) && (
-          <motion.section {...revealProps} className="border border-line bg-white p-8 sm:p-10">
-            <BarHeading>Contact</BarHeading>
-            <div className="mt-6 flex flex-wrap gap-x-10 gap-y-3">
-              {dept.contactEmail && (
-                <a
-                  href={`mailto:${dept.contactEmail}`}
-                  className="flex items-center gap-2.5 text-[15px] font-medium text-ink/70 hover:text-gold transition-colors duration-150"
-                >
-                  <MailIcon width={18} height={18} />
-                  {dept.contactEmail}
-                </a>
-              )}
-              {dept.contactPhone && (
-                <a
-                  href={`tel:${dept.contactPhone.replace(/\s+/g, "")}`}
-                  className="flex items-center gap-2.5 text-[15px] font-medium text-ink/70 hover:text-gold transition-colors duration-150"
-                >
-                  <PhoneIcon width={18} height={18} />
-                  {dept.contactPhone}
-                </a>
-              )}
-            </div>
-          </motion.section>
-        )}
-      </div>
-    </PageShell>
   );
 }

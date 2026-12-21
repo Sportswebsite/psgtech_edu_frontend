@@ -90,7 +90,8 @@ const menuItems = [
     label: "Academics",
     items: [
       ["Programmes", "/academics/programmes"],
-      ["Departments", "/academicdepartments"],
+      ["Departments", "/departments"],
+      ["Departments_app", "/academicdepartments"],
       ["Scholarships", "/academics/scholarships"],
       ["Placement","/"],
       ["Heads of the Department", "/academics/heads-of-department"],
