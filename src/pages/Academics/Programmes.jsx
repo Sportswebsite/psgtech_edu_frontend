@@ -47,7 +47,7 @@ function ProgrammeGroup({ levelKey, isOpen, onToggle }) {
         className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition-colors bg-[#f6f5f6] hover:bg-white/70 sm:px-7"
       >
         <span>
-          <span className="block  text-xl font-bold tracking-[0.02em] text-[#0e5288] sm:text-2xl">
+          <span className="block  text-xl font-semibold tracking-[0.02em] text-[#0e5288] sm:text-2xl">
             
             {level.label}
           </span>
