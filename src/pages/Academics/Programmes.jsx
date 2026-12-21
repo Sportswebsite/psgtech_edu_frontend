@@ -48,12 +48,10 @@ function ProgrammeGroup({ levelKey, isOpen, onToggle }) {
       >
         <span>
           <span className="block  text-xl font-semibold tracking-[0.02em] text-[#0e5288] sm:text-2xl">
-            
             {level.label}
           </span>
           <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.05em] text-[#252c35]">
-            
-            {level.degree} <span className="mx-1.5 text-slate-300">•</span> {programmeCount} programmes
+            {programmeCount} programmes
           </span>
         </span>
         <svg
@@ -85,6 +83,9 @@ function ProgrammeGroup({ levelKey, isOpen, onToggle }) {
                 <div key={category.key} className="space-y-3">
                   <h3 className="border-l-4 border-[#7b6319] pl-3 text-lg font-bold text-[#011c19]">
                     {category.label}
+                    <span className="ml-2 text-sm font-semibold text-slate-600">
+                      ({category.degree})
+                    </span>
                   </h3>
                   <div className="grid gap-2 sm:grid-cols-2">
                     {category.programmes.map((p) => (
