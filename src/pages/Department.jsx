@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import { assetUrl, getDepartment } from "../api/client.js";
+import { Check, X } from "lucide-react";
 
 /**
  * Department.jsx — restyled to match the Programmes / ProgrammeDetail
@@ -219,6 +220,36 @@ function ItemAttachments({ item }) {
   );
 }
 
+const testimonials = [
+  {
+    id: 1,
+    title: 'Department',
+    review:
+      `The Department of Applied Mathematics and Computational Sciences comprises of dedicated faculty members who are undoubtedly
+      the assets worth of mention. The Department is known for its discipline and for the importance it gives to the overall development of students in nurturing them towards becoming good software professionals and research scientists.`,
+  },
+  {
+    id: 2,
+    title: 'Vision',
+    review:
+      "Stay ahead and be relevant",
+  },
+  {
+    id: 3,
+    title: 'Mission',
+    review:
+      ""
+  },
+];
+
+const agencyFeatures = [
+  "Stay ahead and be relevant"
+];
+
+const brandFeatures = [
+  "The fundamental objective of the department is to develop quality professionals by providing concept oriented subject knowledge through high quality teaching supplemented with practical training. Apart from specialized knowledge and skills, the programmes conducted by the Department aim to develop the personality of students by inculcating values of honesty, sincerity, team spirit and work culture."
+];
+
 export default function Department() {
   const { slug } = useParams();
   const [dept, setDept] = useState(null);
@@ -286,19 +317,22 @@ export default function Department() {
 
   return (
     <>
-    <Header/>
-      <section className="relative overflow-hidden bg-white px-5 py-16 sm:px-8 lg:py-24">
-        <div className="relative mx-auto max-w-7xl">
+      <Header />
+      <section className="relative overflow-hidden bg-white px-4 py-5 sm:px-6 lg:py-6">
+        <img
+          src="/assets/psgct.png"
+          alt="Decorative background"
+          className="absolute inset-0 h-full w-full object-fill opacity-[0.14]"
+        />
+        <div className="relative mx-auto max-w-6xl">
 
           {/* BLACK DECORATIVE RECTANGLE */}
           <div className="absolute left-0 top-0 h-20 w-36 bg-white sm:h-24 sm:w-48" />
 
-          {/* SECTION HEADING */}
-          <div className="relative mb-12 max-w-4xl pt-10 sm:pt-12">
-            <h2 className="font-montserrat text-3xl font-bold leading-tight text-[#123B70] sm:text-4xl lg:text-5xl">
-              Department of {dept.name}
+          <div className="relative mb-8 max-w-4xl pt-8 sm:pt-10">
+            <h2 className="font-montserrat text-xl font-bold leading-tight text-[#123B70] sm:text-2xl lg:text-3xl">
+              <span className="text-[24px]">Department of</span> <br />  <span className="text-[#2563EB]"> {dept.name} </span>
             </h2>
-
             {/* <p className="mt-6 text-base leading-8 text-gray-600">
               Excepteur sint occaecat cupidatat non proident, sunt in culpa
               qui officia deserunt mollit anim id est laborum. Ut enim ad
@@ -308,54 +342,191 @@ export default function Department() {
           </div>
 
           {/* MAIN CONTENT */}
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
 
             {/* LEFT CONTENT */}
             <div className="lg:col-span-6">
-              <h3 className="font-montserrat text-2xl font-bold leading-snug text-gray-900 sm:text-3xl lg:text-4xl">
-                Aligned to the vision of the department - Stay Ahead and Be Relevant, the Department of Applied Mathematics and Computational Sciences has introduced 
-              </h3>
+              {/* <div class="order-2 space-y-6 lg:order-1 lg:col-span-6">
+                <h1 class="text-3xl font-bold tracking-tight text-[#123B70] sm:text-4xl lg:text-4xl">{dept.hod.name}</h1>
+                <p class="text-lg leading-relaxed text-gray-600">
+                  <span class="block font-semibold text-[#287C9E]">{dept.hod.designation}</span>
+                  <span class="block"><span class="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.16em] text-gold-bright">
+                    <i class="h-1.5 w-1.5 rounded-full bg-gold-bright shadow-[0_0_0_4px_rgba(101,177,229,0.18)]"></i>2026 – Present
+                  </span>
+                  </span>
+                </p>
+              </div> */}
+              <div className="space-y-6">
+                <h1 className="text-2xl font-bold tracking-tight text-[#123B70] sm:text-3xl lg:text-3xl">
+                  {dept.hod.name}
+                </h1>
 
-              <p className="mt-6 text-base leading-8 text-gray-600">
-                Sample text. Click to select the Text Element.
-              </p>
+                <p className="text-base leading-relaxed text-gray-600">
+                  <span className="block font-semibold text-[#287C9E]">
+                    {dept.hod.designation}
+                  </span>
+                  <span className="mt-1 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-gold-bright">
+                    <i className="h-1.5 w-1.5 rounded-full bg-gold-bright" />
+                    2026 – Present
+                  </span>
+                </p>
+              </div>
+              {/* <p className="mt-6 text-base leading-8 text-gray-600">
+                Aligned to the vision of the department - Stay Ahead and Be Relevant, the Department of Applied Mathematics and Computational Sciences has introduced various programmes predicting the demands of this ever-changing world. It is also the largest department in PSG College of Technology and its breadth and scale bring unique advantage in terms of bridging the demand of industry ready professionals through state-of-the-art programmes run by the department. Graduate teaching provides a strong foundation in Mathematics and Computer science and also exposes students to the latest research and developments. The department offers 5 graduate programmes and one undergraduate programme.
+                The five year integrated M.Sc Software Systems (erstwhile Software Engineering) programme, offered since 1997, caters to the human resource requirement of leading software industries across the globe. The programme has been designed to meet the challenging needs of the industry, by ensuring a good understanding of the software design process and to develop resilient applications using state-of-the art technologies.
+                The five year integrated M.Sc Theoretical Computer Science is yet another innovative programme offered since 2007 has been well received by the R&D divisions of software industries and top notch research institutions for higher education across the globe.
+                In the new era of Big Data, M.Sc Data Science was introduced during 2015 to solve the exponential growth and curse of dimensionality in giant databases accumulated by the industries. The programme has been designed to meet the current demands in the industry and to create pioneering experts in the field of data science.
+                The five-year integrated M.Sc. Cyber Security programme was started in the year 2020, the first of its kind in India aims to prepare students with the technical knowledge and skills needed to protect and defend computer systems and networks. The programme has a strong and wide technical base and internship programs which are the most critical aspects to a good cyber security education.
+                The M.Sc Applied Mathematics programme was offered by the department since 1975 to acquaint the students with various principles of Mathematics and apply to all relative fields of science, technology and management. This programme is also designed to expose the students to the development and applications of software, catering to the needs of the industries and R&D Sector.
+                To meet the requirements of IT field, the department offers an undergraduate programme B.Sc Computer Systems & Design (erstwhile Computer Technology) since 1985. This programme emphasizes development of programming skills, understanding system design tools and technologies for effective problem solving.
+                The Department has over 60 faculty members with a wide range of research specialties, spanning Mathematical Modelling, Topology, Epidemic Modelling, Graph Algorithms, Applied Machine learning to Cybersecurity. Their publications, fellowships and project funding strengthen the recognition of our department as a powerhouse of research as well as excellent teaching. 
+              </p> */}
 
-              <p className="mt-8 font-montserrat text-sm text-gray-500">
-                Image from{" "}
-                <a
-                  href="https://www.freepik.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-semibold text-[#123B70] underline underline-offset-4 hover:text-[#287C9E]"
-                >
-                  Freepik
-                </a>
-              </p>
+              <div class="flex flex-wrap items-center gap-3 mt-3">
+                <a href="#popular" class="inline-flex items-center gap-2 rounded-xl border border-[#287C9E]/30 px-5 py-3 font-medium text-[#123B70] transition bg-[#101e49] hover:bg-blue-50">HOD's Desk</a></div>
             </div>
 
             {/* RIGHT IMAGE */}
             <div className="flex justify-center lg:col-span-6 lg:justify-end">
               <div className="relative">
-              <img
-                src="/assets/Department/AMCS/C3028.png"
-                alt="Professional woman smiling"
-                className="
-                  h-56 w-56
-                  rounded-full
-                  object-cover
-                  border border-[#a6bcff]
-                  shadow-[0px_8px_18px_2px_rgba(0,0,0,0.12)]
-                  sm:h-96 sm:w-96
-                  lg:h-[380px] lg:w-[350px]
-                "
-              />
+                <img
+                  src="/assets/Department/AMCS/C3028.png"
+                  alt="Head of Department"
+                  className="
+                    h-52 w-52
+                    rounded-full
+                    object-cover
+                    border border-[#a6bcff]
+                    shadow-[0px_8px_18px_2px_rgba(0,0,0,0.12)]
+                    sm:h-72 sm:w-72
+                    lg:h-[300px] lg:w-[300px]
+                    bg-white
+                  "
+                />
               </div>
             </div>
 
           </div>
         </div>
       </section>
-   </>
+      <section className="relative overflow-hidden bg-white px-5 py-10 text-white sm:px-8 lg:px-12 lg:py-18">
+
+        <div className="mx-auto max-w-6xl">
+          
+          {/* SECTION HEADING */}
+          <div className="mb-14 text-center">
+
+            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-black/10 bg-black/[0.05] px-5 py-2">
+              <span className="h-2 w-2 rounded-full bg-white" />
+              <span className="text-sm font-medium text-black">
+                {dept.name}
+              </span>
+              <span className="h-2 w-2 rounded-full bg-white" />
+            </div>
+          </div>
+
+          {/* COMPARISON AREA */}
+          <div className="relative grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-0">
+
+            {/* LEFT - TYPICAL AGENCY */}
+            <div className="rounded-2xl border border-white/10 bg-[#061338] p-7 sm:p-9 md:rounded-r-none">
+
+              <h3 className="mb-8 text-center text-lg font-semibold text-white">
+                Vision
+              </h3>
+
+              <div className="space-y-7">
+                {agencyFeatures.map((feature, index) => (
+                  <div
+                    key={index}
+                    className="flex items-start gap-4"
+                  >
+                    <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white">
+                      <Check size={13} className="text-[#171718]" />
+                    </span>
+
+
+                    <p className="text-sm leading-7 text-white sm:text-base">
+                      {feature}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+
+            {/* RIGHT - OUR APPROACH */}
+            <div className="rounded-2xl border border-white/10 bg-[#e3e6ff] p-7 sm:p-9 md:rounded-l-none">
+
+              <div className="mb-8 flex justify-center text-black">
+                Mission
+              </div>
+
+              <div className="space-y-7">
+                {brandFeatures.map((feature, index) => (
+                  <div
+                    key={index}
+                    className="flex items-start gap-4"
+                  >
+                    <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white">
+                      <Check size={13} className="text-[#171718]" />
+                    </span>
+
+                    <p className="text-sm leading-7 text-black sm:text-base">
+                      {feature}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+
+            {/* VS BADGE */}
+            <div className="absolute left-1/2 top-1/2 z-10 hidden -translate-x-1/2 -translate-y-1/2 md:flex">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-[#171718] text-xs font-bold text-white shadow-xl">
+                VS
+              </div>
+            </div>
+
+          </div>
+          <div className="mt-16 grid grid-cols-1 items-center gap-8 border-t border-gray-200 pt-12 md:grid-cols-[0.8fr_1.5fr] lg:gap-16">
+
+          {/* LEFT SIDE - HEADING */}
+          <div className="flex flex-col items-start text-left">
+
+            <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#287C9E]">
+              <span className="h-[2px] w-9 rounded-full bg-[#287C9E]" />
+              About The Department
+              <span className="h-[2px] w-9 rounded-full bg-[#287C9E]" />
+            </div>
+
+            <h2 className="text-3xl font-extrabold tracking-tight text-[#123B70] sm:text-4xl lg:text-5xl">
+              About
+              <span className="block text-[#2563EB]">
+                The Department
+              </span>
+            </h2>
+
+          </div>
+
+          {/* RIGHT SIDE - DESCRIPTION */}
+          <div>
+            <p className="text-base leading-8 text-gray-600 sm:text-lg lg:text-xl">
+              The Department of Applied Mathematics and Computational Sciences
+              comprises dedicated faculty members who are undoubtedly valuable
+              assets. The Department is known for its discipline and for the
+              importance it gives to the overall development of students,
+              nurturing them towards becoming good software professionals
+              and research scientists.
+            </p>
+          </div>
+
+        </div>
+
+        </div>
+      </section>
+
+    </>
 
   );
 }
