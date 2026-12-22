@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import { assetUrl, getDepartment } from "../api/client.js";
-import { Check, X } from "lucide-react";
+import { Check, GraduationCap, X, Eye, Target } from "lucide-react";
 
 /**
  * Department.jsx — restyled to match the Programmes / ProgrammeDetail
@@ -357,7 +357,14 @@ export default function Department() {
                 </p>
               </div> */}
               <div className="space-y-6">
-                <h1 className="text-2xl font-bold tracking-tight text-[#123B70] sm:text-3xl lg:text-3xl">
+                <div className="flex items-center">
+                  <GraduationCap
+                    size={32}
+                    strokeWidth={1.7}
+                    className="text-[#123B70]"
+                  />
+                </div>
+                <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-[#123B70] sm:text-3xl lg:text-3xl">                 
                   {dept.hod.name}
                 </h1>
 
@@ -365,8 +372,8 @@ export default function Department() {
                   <span className="block font-semibold text-[#287C9E]">
                     {dept.hod.designation}
                   </span>
-                  <span className="mt-1 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-gold-bright">
-                    <i className="h-1.5 w-1.5 rounded-full bg-gold-bright" />
+                  <span className="mt-1 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-wider text-[#0097ffba]">
+                   <i class="h-1.5 w-1.5 rounded-full bg-[#0097ffba] shadow-[0_0_0_4px_rgba(40,124,158,0.12)]"></i>
                     2026 – Present
                   </span>
                 </p>
@@ -382,17 +389,23 @@ export default function Department() {
                 The Department has over 60 faculty members with a wide range of research specialties, spanning Mathematical Modelling, Topology, Epidemic Modelling, Graph Algorithms, Applied Machine learning to Cybersecurity. Their publications, fellowships and project funding strengthen the recognition of our department as a powerhouse of research as well as excellent teaching. 
               </p> */}
 
-              <div class="flex flex-wrap items-center gap-3 mt-3">
-                <a href="#popular" class="inline-flex items-center gap-2 rounded-xl border border-[#287C9E]/30 px-5 py-3 font-medium text-[#123B70] transition bg-[#101e49] hover:bg-blue-50">HOD's Desk</a></div>
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <a
+                  href="#popular"
+                  className="!bg-[#101e49] !text-white border border-[#287C9E] rounded-xl px-5 py-3 font-medium transition-all duration-300 hover:!bg-[#287C9E] hover:!text-white"
+                >
+                  HOD's Desk
+                </a>
+              </div>
             </div>
 
-            {/* RIGHT IMAGE */}
-            <div className="flex justify-center lg:col-span-6 lg:justify-end">
-              <div className="relative">
-                <img
-                  src="/assets/Department/AMCS/C3028.png"
-                  alt="Head of Department"
-                  className="
+          {/* RIGHT IMAGE */}
+          <div className="flex justify-center lg:col-span-6 lg:justify-end">
+            <div className="relative">
+              <img
+                src="/assets/Department/AMCS/C3028.png"
+                alt="Head of Department"
+                className="
                     h-52 w-52
                     rounded-full
                     object-cover
@@ -402,26 +415,26 @@ export default function Department() {
                     lg:h-[300px] lg:w-[300px]
                     bg-white
                   "
-                />
-              </div>
+              />
             </div>
-
           </div>
+
         </div>
-      </section>
-      <section className="relative overflow-hidden bg-white px-5 py-10 text-white sm:px-8 lg:px-12 lg:py-18">
+      </div>
+    </section >
+      <section className="relative overflow-hidden bg-white px-5 py-6 text-white sm:px-6 lg:px-10 lg:py-2">
 
         <div className="mx-auto max-w-6xl">
-          
+
           {/* SECTION HEADING */}
           <div className="mb-14 text-center">
 
             <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-black/10 bg-black/[0.05] px-5 py-2">
-              <span className="h-2 w-2 rounded-full bg-white" />
+              <span className="h-2 w-2 rounded-full bg-[#d48100]" />
               <span className="text-sm font-medium text-black">
                 {dept.name}
               </span>
-              <span className="h-2 w-2 rounded-full bg-white" />
+              <span className="h-2 w-2 rounded-full bg-[#d48100]" />
             </div>
           </div>
 
@@ -431,7 +444,7 @@ export default function Department() {
             {/* LEFT - TYPICAL AGENCY */}
             <div className="rounded-2xl border border-white/10 bg-[#061338] p-7 sm:p-9 md:rounded-r-none">
 
-              <h3 className="mb-8 text-center text-lg font-semibold text-white">
+              <h3 className="mb-8 text-center text-lg font-semibold text-white text-[20px]">
                 Vision
               </h3>
 
@@ -458,7 +471,7 @@ export default function Department() {
             {/* RIGHT - OUR APPROACH */}
             <div className="rounded-2xl border border-white/10 bg-[#e3e6ff] p-7 sm:p-9 md:rounded-l-none">
 
-              <div className="mb-8 flex justify-center text-black">
+              <div className="mb-8 flex justify-center text-black text-[20px]">
                 Mission
               </div>
 
@@ -481,47 +494,65 @@ export default function Department() {
 
             </div>
 
-            {/* VS BADGE */}
+                {/* VISION + MISSION SPLIT BADGE */}
             <div className="absolute left-1/2 top-1/2 z-10 hidden -translate-x-1/2 -translate-y-1/2 md:flex">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-[#171718] text-xs font-bold text-white shadow-xl">
-                VS
+              <div className="flex h-14 w-14 overflow-hidden rounded-full border-2 border-white shadow-xl">
+
+                {/* Left - Vision */}
+                <div className="flex flex-1 items-center justify-center bg-[#e3e6ff]">
+                  <Eye
+                    size={21}
+                    strokeWidth={1.8}
+                    className="text-black"
+                  />
+                </div>
+
+                {/* Right - Mission */}
+                <div className="flex flex-1 items-center justify-center bg-[#061338]">
+                  <Target
+                    size={21}
+                    strokeWidth={1.8}
+                    className="text-white"
+                  />
+                </div>
+
               </div>
             </div>
 
           </div>
           <div className="mt-16 grid grid-cols-1 items-center gap-8 border-t border-gray-200 pt-12 md:grid-cols-[0.8fr_1.5fr] lg:gap-16">
 
-          {/* LEFT SIDE - HEADING */}
-          <div className="flex flex-col items-start text-left">
+            {/* LEFT SIDE - HEADING */}
+            <div className="flex flex-col items-start text-left">
 
-            <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#287C9E]">
-              <span className="h-[2px] w-9 rounded-full bg-[#287C9E]" />
-              About The Department
-              <span className="h-[2px] w-9 rounded-full bg-[#287C9E]" />
+              <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#287C9E]">
+                <span className="h-[2px] w-9 rounded-full bg-[#287C9E]" />
+                About The Department
+                <span className="h-[2px] w-9 rounded-full bg-[#287C9E]" />
+              </div>
+
+              <h2 className="text-3xl font-extrabold tracking-tight text-[#123B70] sm:text-4xl lg:text-5xl">
+                About
+                <span className="block text-[#2563EB]">
+                  The Department
+                </span>
+              </h2>
+
             </div>
 
-            <h2 className="text-3xl font-extrabold tracking-tight text-[#123B70] sm:text-4xl lg:text-5xl">
-              About
-              <span className="block text-[#2563EB]">
-                The Department
-              </span>
-            </h2>
+            {/* RIGHT SIDE - DESCRIPTION */}
+            <div>
+              <p className="text-base leading-8 text-gray-600 sm:text-lg lg:text-xl">
+                The Department of Applied Mathematics and Computational Sciences
+                comprises dedicated faculty members who are undoubtedly valuable
+                assets. The Department is known for its discipline and for the
+                importance it gives to the overall development of students,
+                nurturing them towards becoming good software professionals
+                and research scientists.
+              </p>
+            </div>
 
           </div>
-
-          {/* RIGHT SIDE - DESCRIPTION */}
-          <div>
-            <p className="text-base leading-8 text-gray-600 sm:text-lg lg:text-xl">
-              The Department of Applied Mathematics and Computational Sciences
-              comprises dedicated faculty members who are undoubtedly valuable
-              assets. The Department is known for its discipline and for the
-              importance it gives to the overall development of students,
-              nurturing them towards becoming good software professionals
-              and research scientists.
-            </p>
-          </div>
-
-        </div>
 
         </div>
       </section>
