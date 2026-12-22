@@ -71,17 +71,17 @@ export const LEVELS = {
 
 export const PROGRAMME_CATEGORIES = {
   ug: [
-    { key: "engineering", label: "Engineering" },
-    { key: "science", label: "Science" },
+    { key: "engineering", label: "Engineering", degree: "B.E. / B.Tech" },
+    { key: "science", label: "Science", degree: "B.Sc." },
   ],
   pg: [
-    { key: "engineering", label: "Engineering" },
-    { key: "science", label: "Science" },
-    { key: "mca", label: "Post Graduate Programme in Computer Application" },
-    { key: "mba", label: "Post Graduate Programmes in Management" },
+    { key: "engineering", label: "Engineering", degree: "M.E. / M.Tech" },
+    { key: "science", label: "Science", degree: "M.Sc." },
+    { key: "mca", label: "Post Graduate Programme in Computer Application", degree: "M.C.A." },
+    { key: "mba", label: "Post Graduate Programmes in Management", degree: "M.B.A." },
   ],
    research: [
-    { key: "research", label: "Research" },
+    { key: "research", label: "Research", degree: "Ph.D" },
   ],
 };
 
@@ -265,40 +265,19 @@ export const PROGRAMMES = [
     ...img("applied-mathematics"),
   },
   // ---- Postgraduate (Engineering) ----
-  {
-    slug: "industrial-engineering",
-    name: "Industrial Engineering",
+   {
+    slug: "automobile-engineering-pg",
+    name: "Automotive Engineering",
     level: "pg",
     category:"engineering",
-    ...img("industrial-engineering"),
+    ...img("automobile-engineering-pg"),
   },
   {
-    slug: "manufacturing-engineering",
-    name: "Manufacturing Engineering",
+    slug: "biometrics-and-cybersecurity-pg",
+    name: "Biometrics and Cybersecurity",
     level: "pg",
     category:"engineering",
-    ...img("manufacturing-engineering"),
-  },
-  {
-    slug: "power-electronics-and-drives",
-    name: "Power Electronics and Drives",
-    level: "pg",
-    category:"engineering",
-    ...img("power-electronics-and-drives"),
-  },
-  {
-    slug: "structural-engineering",
-    name: "Structural Engineering",
-    level: "pg",
-    category:"engineering",
-    ...img("structural-engineering"),
-  },
-  {
-    slug: "vlsi-design",
-    name: "VLSI Design",
-    level: "pg",
-    category:"engineering",
-    ...img("vlsi-design"),
+    ...img("biometrics-and-cybersecurity-pg"),
   },
   {
     slug: "bio-technology-pg",
@@ -308,11 +287,74 @@ export const PROGRAMMES = [
     ...img("bio-technology-pg"),
   },
   {
-    slug: "nano-science-and-technology",
+    slug: "computer-science-and-engineering-pg",
+    name: "Computer Science and Engineering",
+    level: "pg",
+    category:"engineering",
+    ...img("computer-science-and-engineering-pg"),
+  },
+  {
+    slug: "control-systems-pg",
+    name: "Control Systems",
+    level: "pg",
+    category:"engineering",
+    ...img("control-systems-pg"),
+  },
+  {
+    slug: "embedded-real-time-systems-pg",
+    name: "Embedded & Real-Time Systems",
+    level: "pg",
+    category:"engineering",
+    ...img("embedded-real-time-systems-pg"),
+  },
+  {
+    slug: "engineering-design-pg",
+    name: "Engineering Design",
+    level: "pg",
+    category:"engineering",
+    ...img("engineering-design-pg"),
+  },
+  {
+    slug: "industrial-engineering-pg",
+    name: "Industrial Engineering",
+    level: "pg",
+    category:"engineering",
+    ...img("industrial-engineering-pg"),
+  },
+  {
+    slug: "industrial-metallurgy-pg",
+    name: "Industrial Metallurgy",
+    level: "pg",
+    category:"engineering",
+    ...img("industrial-metallurgy-pg"),
+  },
+  {
+    slug: "manufacturing-engineering-pg",
+    name: "Manufacturing Engineering",
+    level: "pg",
+    category:"engineering",
+    ...img("manufacturing-engineering-pg"),
+  },
+  {
+    slug: "nano-science-and-technology-pg",
     name: "Nano Science and Technology",
     level: "pg",
     category:"engineering",
-    ...img("nano-science-and-technology"),
+    ...img("nano-science-and-technology-pg"),
+  },
+  {
+    slug: "power-electronics-and-drives-pg",
+    name: "Power Electronics and Drives",
+    level: "pg",
+    category:"engineering",
+    ...img("power-electronics-and-drives-pg"),
+  },
+  {
+    slug: "structural-engineering-pg",
+    name: "Structural Engineering",
+    level: "pg",
+    category:"engineering",
+    ...img("structural-engineering-pg"),
   },
   {
     slug: "textile-technology-pg",
@@ -322,55 +364,83 @@ export const PROGRAMMES = [
     ...img("textile-technology-pg"),
   },
   {
-    slug: "industrial-metallurgy",
+    slug: "vlsi-design-pg",
+    name: "VLSI Design",
+    level: "pg",
+    category:"engineering",
+    ...img("vlsi-design-pg"),
+  },
+  {
+    slug: "bio-technology-pg",
+    name: "Bio Technology",
+    level: "pg",
+    category:"engineering",
+    ...img("bio-technology-pg"),
+  },
+  {
+    slug: "nano-science-and-technology-pg",
+    name: "Nano Science and Technology",
+    level: "pg",
+    category:"engineering",
+    ...img("nano-science-and-technology-pg"),
+  },
+  {
+    slug: "textile-technology-pg",
+    name: "Textile Technology",
+    level: "pg",
+    category:"engineering",
+    ...img("textile-technology-pg"),
+  },
+  {
+    slug: "industrial-metallurgy-pg",
     name: "ME Industrial Metallurgy",
     level: "pg",
     category:"engineering",
-    ...img("industrial-metallurgy"),
+    ...img("industrial-metallurgy-pg"),
   },
 
   // ---- Postgraduate (Science) ----
   {
-    slug: "applied-mathematics",
+    slug: "applied-mathematics-pg",
     name: "Applied Mathematics (2 Years)",
     level: "pg",
      category:"science",
-    ...img("applied-mathematics"),
+    ...img("applied-mathematics-pg"),
   },
  {
-    slug: "computational-finance",
+    slug: "computational-finance-pg",
     name: "Computational Finance [5 Years Integrated]",
     level: "pg",
-     category:"science",
+    category:"science",
     ...img("applied-mathematics"),
   },
   {
-    slug: "cyber-security-integrated",
+    slug: "cyber-security-integrated-pg",
     name: "Cyber Security - Integrated [5 Years Integrated]",
     level: "pg",
      category:"science",
-    ...img("applied-mathematics"),
+    ...img("applied-mathematics-pg"),
   },
   {
     slug: "data-science-integrated",
     name: "Data Science [5 Years Integrated]",
     level: "pg",
      category:"science",
-    ...img("applied-mathematics"),
+    ...img("applied-mathematics-pg"),
   },
   {
     slug: "fashion-design-merchandising",
     name: "Fashion Design & Merchandising [5 Years Integrated]",
     level: "pg",
      category:"science",
-    ...img("applied-mathematics"),
+    ...img("applied-mathematics-pg"),
   },
    {
     slug: "software-systems-integrated",
     name: "Software Systems [5 Years Integrated]",
     level: "pg",
      category:"science",
-    ...img("applied-mathematics"),
+    ...img("applied-mathematics-pg"),
   },
   {
     slug: "theoretical-computer-science-integrated",
@@ -436,4 +506,11 @@ export function programmesByCategory(level, category) {
       programme.level === level &&
       programme.category === category
   );
+}
+
+export function getProgrammeDegree(programme) {
+  const category = PROGRAMME_CATEGORIES[programme.level]?.find(
+    (item) => item.key === programme.category
+  );
+  return category?.degree || LEVELS[programme.level].degree;
 }

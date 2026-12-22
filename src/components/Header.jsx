@@ -74,7 +74,7 @@ const menuItems = [
     items: [
       ["About the College", "/about#overview"],
       ["Management", "/about/management"],
-      ["Governing Council", "assets/files/Updated_GCCT_MembersList_Aug2026.pdf"],
+      ["Governing Council", "/assets/files/Updated_GCCT_MembersList_Aug2026.pdf"],
       ["PSG & Sons' Charities","/about/charities"],
       ["Managing Trustees","/about/trustees"],
       ["Secretary", "/about/secretary"],

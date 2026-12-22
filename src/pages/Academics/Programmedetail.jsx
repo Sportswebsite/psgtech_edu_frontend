@@ -2,7 +2,7 @@ import React from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import Header from "../../components/Header.jsx";
-import { LEVELS, getProgramme } from "./Programmesdata.js";
+import { LEVELS, getProgramme, getProgrammeDegree } from "../../data/Programmesdata.js";
 
 /**
  * ProgrammeDetail.jsx — reached at /academics/programmes/:slug from
@@ -43,7 +43,12 @@ export default function ProgrammeDetail() {
     );
   }
 
-  const { label: levelLabel, degree } = LEVELS[programme.level];
+  const { label: levelLabel } = LEVELS[programme.level];
+  const degree = getProgrammeDegree(programme);
+  const programmeTitle =
+    programme.level === "research"
+      ? programme.name
+      : `${degree} ${programme.name}`;
   const hasDetails = Boolean(programme.description);
 
   return (
@@ -84,7 +89,7 @@ export default function ProgrammeDetail() {
               {levelLabel}
             </span>
             <h1 className="mt-3 font-display text-[30px] sm:text-[40px] font-semibold text-white leading-[1.05] max-w-2xl">
-              {degree} {programme.name}
+              {programmeTitle}
             </h1>
             {programme.since && (
               <p className="mt-2 text-[14px] text-white/70">
@@ -129,7 +134,7 @@ export default function ProgrammeDetail() {
             </p>
           ) : (
             <p className="text-[15.5px] leading-[1.85] text-ink/55 italic">
-              Full programme details for {degree} {programme.name} are being
+              Full programme details for {programmeTitle} are being
               added. Contact the department for curriculum, faculty, and
               admission details.
             </p>
