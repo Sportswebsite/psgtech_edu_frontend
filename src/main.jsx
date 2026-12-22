@@ -9,6 +9,7 @@ import Home from "./pages/HomePage.jsx";
 import About from "./pages/AboutPage.jsx";
 // import Home from "./pages/HomeRedesign.jsx";
 // import About from "./pages/About.jsx";
+import About1 from "./pages/AboutPageNew.jsx";
 import Management from "./pages/Management.jsx";
 import Principal from "./pages/Principal.jsx";
 import ProfessorOfPractice from "./pages/ProfessorofPractice.jsx";
@@ -49,7 +50,8 @@ ReactDOM.createRoot(document.getElementById("root")).render(
       <Routes>
         <Route path="/" element={<Home />} />
         {/* <Route path="/home" element={<HomePage1 />} /> */}
-        <Route path="/about" element={<About />} />
+        <Route path="/about" element={<About />} />  
+         <Route path="/about1" element={<About1 />} />
         <Route path="/about/management" element={<Management />} />
         <Route path="/about/charities" element={<Charities />} />
         <Route path="/about/trustees" element={<Trustees />} />

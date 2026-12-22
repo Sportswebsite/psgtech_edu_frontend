@@ -1,5 +1,6 @@
 import React, { useEffect, useState , useRef} from "react";
-import Header from "./../components/Header.jsx";
+ import Header from "./../components/Header.jsx";
+// import Header from "./../components/HeaderNew.jsx";
 import Footer from "./../components/Footer.jsx";
 import HeroSection from "./../components/HeroSection.jsx";
 import { getHomepage } from "../api/client.js";

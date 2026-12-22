@@ -477,9 +477,9 @@ export default function Header({
                 alt="PSG College of Technology"
                 className="h-14 w-auto transition-transform duration-200 group-hover:scale-[1.04]"
               />
-              <span className="whitespace-nowrap text-[13px] font-bold leading-none tracking-wide text-ink">
+              {/* <span className="whitespace-nowrap text-[13px] font-bold leading-none tracking-wide text-ink">
                 ISO Certified 9001:2015
-              </span>
+              </span> */}
             </div>
             <img
               src="/assets/75yearsLogo_PSGCollegeofTech.png"
@@ -532,67 +532,68 @@ export default function Header({
         className="border-t border-white/10 bg-[#2b4bab] text-white/80"
       >
         <div className="mx-auto flex min-h-[48px] max-w-[1600px] flex-wrap items-center gap-3 px-4 py-2 lg:px-8">
-          <span className="flex-none rounded border border-gold/50 bg-[#f0f8ff] px-2 py-1 text-[14px] font-bold tracking-[0.16em] text-[#000086] sm:text-[14px]">
-            NEWS
-          </span>
-          <div
-            className="psg-news-window flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-white/10 bg-[#f9f5d3] px-3 py-1.5 text-[#051f60]"
-            onMouseEnter={() => setNewsPaused(true)}
-            onMouseLeave={() => setNewsPaused(false)}
-            onFocus={() => setNewsPaused(true)}
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) {
-                setNewsPaused(false);
-              }
-            }}
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              {activeNewsItem && (
-                <motion.a
-                  key={activeNewsItem.text}
-                  href={activeNewsItem.link || "#announcements"}
-                  title={activeNewsItem.text}
-                  className="block min-w-0 flex-1 whitespace-normal break-words text-[15px] font-semibold leading-5 text-white sm:text-[15px]"
-                  initial={reduceMotion ? false : { opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
-                  transition={{ duration: reduceMotion ? 0 : 0.25 }}
-                >
-                  {activeNewsItem.text}
-                </motion.a>
+          <div className="flex w-full min-w-0 items-center gap-3 sm:w-auto sm:flex-1">
+            <span className="flex-none rounded border border-gold/50 bg-[#f0f8ff] px-2 py-1 text-[14px] font-bold tracking-[0.16em] text-[#000086] sm:text-[14px]">
+              NEWS
+            </span>
+            <div
+              className="psg-news-window flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-white/10 bg-[#f9f5d3] px-3 py-1.5 text-[#051f60]"
+              onMouseEnter={() => setNewsPaused(true)}
+              onMouseLeave={() => setNewsPaused(false)}
+              onFocus={() => setNewsPaused(true)}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) {
+                  setNewsPaused(false);
+                }
+              }}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                {activeNewsItem && (
+                  <motion.a
+                    key={activeNewsItem.text}
+                    href={activeNewsItem.link || "#announcements"}
+                    title={activeNewsItem.text}
+                    className="block min-w-0 flex-1 whitespace-normal [overflow-wrap:anywhere] text-[15px] font-semibold leading-5 text-white sm:text-[15px]"
+                    initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+                    transition={{ duration: reduceMotion ? 0 : 0.25 }}
+                  >
+                    {activeNewsItem.text}
+                  </motion.a>
+                )}
+              </AnimatePresence>
+              {tickerItems.length > 1 && (
+                <div className="flex flex-none items-center gap-1">
+                  <button
+                    type="button"
+                    aria-label="Previous news"
+                    onClick={() =>
+                      setActiveNewsIndex(
+                        (index) => (index - 1 + tickerItems.length) % tickerItems.length,
+                      )
+                    }
+                    className="rounded-full p-1 text-[#091064] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+                  >
+                    <svg viewBox="0 0 16 16" aria-hidden="true" className="h-4 w-4 fill-none stroke-current stroke-[1.7]">
+                      <path d="m10 3-5 5 5 5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next news"
+                    onClick={() =>
+                      setActiveNewsIndex((index) => (index + 1) % tickerItems.length)
+                    }
+                    className="rounded-full p-1 text-[#091064] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+                  >
+                    <svg viewBox="0 0 16 16" aria-hidden="true" className="h-4 w-4 fill-none stroke-current stroke-[1.7]">
+                      <path d="m6 3 5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                </div>
               )}
-            </AnimatePresence>
-            {tickerItems.length > 1 && (
-              <div className="flex flex-none items-center gap-1">
-                <button
-                  type="button"
-                  aria-label="Previous news"
-                  onClick={() =>
-                    setActiveNewsIndex(
-                      (index) => (index - 1 + tickerItems.length) % tickerItems.length,
-                    )
-                  }
-                  className="rounded-full p-1 text-[#091064] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
-                >
-                  <svg viewBox="0 0 16 16" aria-hidden="true" className="h-4 w-4 fill-none stroke-current stroke-[1.7]">
-                    <path d="m10 3-5 5 5 5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next news"
-                  onClick={() =>
-                    setActiveNewsIndex((index) => (index + 1) % tickerItems.length)
-                  }
-                  className="rounded-full p-1 text-[#091064] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
-                >
-                  <svg viewBox="0 0 16 16" aria-hidden="true" className="h-4 w-4 fill-none stroke-current stroke-[1.7]">
-                    <path d="m6 3 5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-              </div>
-            )}
-
+            </div>
           </div>
            {banner && (
               <a
@@ -624,34 +625,6 @@ export default function Header({
                 </span>
               </a>
             )}
-          {/* {banner && (
-            <a
-              href={banner.link || "#"}
-              className="group inline-flex basis-full items-center justify-center gap-2 rounded-lg border border-[#93c5fd] bg-gradient-to-br from-[#60a5fa] via-[#2563eb] to-[#173b77] px-4 py-2 text-center text-white shadow-[0_6px_18px_rgba(37,99,235,0.32)] ring-1 ring-white/10 transition-all duration-200 hover:-translate-y-px hover:brightness-110 hover:shadow-[0_8px_22px_rgba(37,99,235,0.45)] sm:ml-auto sm:basis-auto"
-            >
-              <span className="flex flex-col items-start leading-tight">
-                <strong className="text-[11px] font-bold tracking-[0.03em] sm:text-xs">
-                  {banner.title}
-                </strong>
-                {banner.cta && (
-                  <span className="mt-0.5 text-[10px] font-medium sm:text-[11px]">
-                    {banner.cta}
-                  </span>
-                )}
-              </span>
-              <svg
-                viewBox="0 0 16 16"
-                aria-hidden="true"
-                className="h-4 w-4 flex-none fill-none stroke-current stroke-[1.6] transition-transform group-hover:translate-x-0.5"
-              >
-                <path
-                  d="M3 8h10M9 4l4 4-4 4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </a>
-          )} */}
         </div>
       </div>
 

@@ -87,7 +87,7 @@ function ResourceLink({ item }) {
             </span>
           ) : (
             <span className="mt-0.5 block text-[11px] uppercase tracking-[0.12em] text-[#7b8b98]">
-              {item.type === "pdf" ? "PDF document" : "External resource"}
+              {/* {item.type === "pdf" ? "PDF document" : "External resource"} */}
             </span>
           )}
         </span>
@@ -191,7 +191,7 @@ export default function Scholarships() {
                 The College
               </span> */}
             </h2>
-          <p className="mt-3 text-sm leading-7 text-ink/65 sm:text-base">
+          <p className="mt-3 text-sm leading-7 text-[#323336] sm:text-base">
             PSG Management acknowledges and thanks all who contribute toward
             scholarships for deserving students. Browse the available
             notifications, application forms, and scholarship links.
@@ -289,7 +289,7 @@ export default function Scholarships() {
                     onKeyDown={(event) => handleTabKeyDown(event, index)}
                     className={`flex w-full items-center gap-3 rounded-xl border px-3 py-3 text-left transition-all sm:px-4 ${
                       isSelected
-                        ? "border-[#17669b] bg-[#17669b] text-white shadow-[0_8px_20px_rgba(23,102,155,0.2)]"
+                        ? "border-[#10276e] bg-[#10276e] text-white shadow-[0_8px_20px_rgba(23,102,155,0.2)]"
                         : "border-[#dce7ee] bg-white text-[#163b56] hover:border-[#9bc9e5] hover:bg-[#f5faff]"
                     }`}
                   >
@@ -297,7 +297,7 @@ export default function Scholarships() {
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
                         isSelected
                           ? "bg-white/15 text-white"
-                          : "bg-[#eaf4fb] text-[#17669b]"
+                          : "bg-[#eaf4fb] text-[#10276e]"
                       }`}
                     >
                       <Icon size={19} strokeWidth={1.8} />
@@ -345,11 +345,11 @@ export default function Scholarships() {
                     className="absolute -right-10 -top-20 h-48 w-48 rounded-full border border-[#d5e8f3]"
                   />
                   <div className="relative flex items-start gap-4">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-[#17669b] shadow-sm">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-[#10276e] shadow-sm">
                       <SelectedIcon size={22} />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#4681a2]">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#53516b]">
                         Scholarship category
                       </p>
                       <h3 className="mt-1 font-display text-xl font-semibold leading-snug text-[#123b56] sm:text-2xl">
@@ -366,10 +366,10 @@ export default function Scholarships() {
 
                 <div className="p-5 sm:p-7">
                   <div className="mb-4 flex items-center justify-between gap-3">
-                    <h4 className="font-display text-lg font-semibold text-[#153b56]">
+                    <h4 className="font-display text-lg font-semibold text-[#10276e]">
                       Scholarship information
                     </h4>
-                    <span className="rounded-full bg-[#edf6fc] px-3 py-1 text-xs font-semibold text-[#2476a7]">
+                    <span className="rounded-full bg-[#edf6fc] px-3 py-1 text-xs font-semibold text-[#10276e]">
                       {getListingLabel(selectedScholarship)}
                     </span>
                   </div>
@@ -441,7 +441,7 @@ export default function Scholarships() {
                       {selectedScholarship.slug && (
                         <Link
                           to={`/academics/scholarships/${selectedScholarship.slug}`}
-                          className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#17669b] hover:text-[#0f527f]"
+                          className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#10276e] hover:text-[#0f527f]"
                         >
                           View category details <ArrowUpRight size={16} />
                         </Link>
@@ -466,7 +466,7 @@ export default function Scholarships() {
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#17669b] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0f527f]"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#10276e] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0f527f]"
             >
               Clear search <X size={15} />
             </button>
