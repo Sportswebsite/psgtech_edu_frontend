@@ -8,7 +8,9 @@ import BacktoTop from "./components/BacktoTop.jsx";
 import Home from "./pages/HomePage.jsx";
 import About from "./pages/AboutPage.jsx";
 // import Home from "./pages/HomeRedesign.jsx";
-// import About from "./pages/About.jsx";
+ import About2 from "./pages/About.jsx";
+ import About4 from "./pages/AboutPage4.jsx";
+import About3 from "./pages/AboutPage3.jsx";
 import About1 from "./pages/AboutPageNew.jsx";
 import Management from "./pages/Management.jsx";
 import Principal from "./pages/Principal.jsx";
@@ -38,6 +40,7 @@ import Secretary from "./pages/Secretary.jsx";
 import Charities from "./pages/Charities.jsx";
 import Trustees from "./pages/Trustees.jsx";
 import AcademicDepartments from "./pages/AcademicDepartments.jsx";
+import Websiteurl from "./pages/WebsiteUrls.jsx";
 
 function RequireCmsAuth({ children }) {
   return localStorage.getItem("cms_token") ? children : <Navigate to="/cms/login" replace />;
@@ -52,6 +55,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         {/* <Route path="/home" element={<HomePage1 />} /> */}
         <Route path="/about" element={<About />} />  
          <Route path="/about1" element={<About1 />} />
+          <Route path="/about2" element={<About2 />} />
+           <Route path="/about3" element={<About3 />} />
+            <Route path="/about4" element={<About4 />} />
+
         <Route path="/about/management" element={<Management />} />
         <Route path="/about/charities" element={<Charities />} />
         <Route path="/about/trustees" element={<Trustees />} />
@@ -70,6 +77,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         <Route path="/academics/calendar/:slug" element={<AcademicCalendarDetail />} />
         <Route path="/academics/scholarships" element={<Scholarships />} />
         <Route path="/academics/scholarships/:slug" element={<ScholarshipDetail />} />
+        <Route path="/websites" element={<Websiteurl />} />
         <Route path="/exams" element={<Exams />} />
         <Route path="/exams/:section" element={<Exams />} />
         <Route path="/academicdepartments" element={<AcademicDepartments />} />

@@ -95,9 +95,9 @@ const menuItems = [
       ["Scholarships", "/academics/scholarships"],
       ["Placement","/"],
       ["Heads of the Department", "/academics/heads-of-department"],
-      ["Academic Calendar", "/academics/calendar"],
-      ["College Calendar", "/"],
-      ["Our Websites","/"],
+      ["Academic Calendar", "https://academicschedule.psgtech.ac.in/"],
+      ["College Calendar", "/assets/files/PSGTech-AcademicCalendar2025-2026.pdf"],
+      ["Our Websites","/websites"],
       ["Library","/"],
       ["Sports","/"]
 

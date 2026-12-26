@@ -395,9 +395,10 @@ export default function Scholarships() {
                             </span>
                             <div className="min-w-0">
                               {item.label && (
-                                <h5 className="font-semibold leading-snug text-[#163b56]">
+                                // <h5 className="font-semibold leading-snug text-[#163b56]">
+                                <span className="block line-clamp-1 text-sm font-semibold text-[#163b56]">
                                   {item.label.trim()}
-                                </h5>
+                                </span>
                               )}
                               {item.description && (
                                 <p className="mt-2 text-sm leading-6 text-[#687d8b]">
