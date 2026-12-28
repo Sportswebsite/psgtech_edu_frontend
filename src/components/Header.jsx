@@ -106,9 +106,11 @@ const menuItems = [
   {
     label: "Admissions",
     items: [
-      ["Undergraduate", "/#admissions"],
-      ["Postgraduate", "/#admissions"],
-      ["International admissions", "/#admissions"],
+      ["Admission 2026", "/#admissions"],
+      ["B.Sc & M.Sc Programmes Admission 2026", "/#admissions"],
+      ["ME/MTech/MCA Programmes 2026", "https://psgtech.edu/pgadmission2026"],
+      ["BE/BTech Programme Admission 2026 under FN/OCI Only",""],
+      ["BE/BTech Enquiry form","https://enquiry.psgtech.ac.in/"]
     ],
   },
   {
