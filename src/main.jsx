@@ -37,6 +37,7 @@ import Secretary from "./pages/Secretary.jsx";
 import Charities from "./pages/Charities.jsx";
 import Trustees from "./pages/Trustees.jsx";
 import AcademicDepartments from "./pages/AcademicDepartments.jsx";
+import FacultyProfile from "./components/FacultyProfile.jsx";
 
 function RequireCmsAuth({ children }) {
   return localStorage.getItem("cms_token") ? children : <Navigate to="/cms/login" replace />;
@@ -83,6 +84,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         <Route path="/login" element={<Navigate to="/cms/login" replace />} />
         <Route path="/homepage" element={<Navigate to="/cms/homepage" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="/facultyprofile" element={<FacultyProfile />} />
       </Routes>
     </BrowserRouter>
   </React.StrictMode>
