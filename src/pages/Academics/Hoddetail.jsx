@@ -2,7 +2,7 @@ import React from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import Header from "../../components/Header.jsx";
-import { getHod } from "./Hoddata.js";
+import { getHod } from "../../data/Hoddata.js";
 
 /**
  * HodDetail.jsx — reached at /academics/heads-of-department/:slug.
