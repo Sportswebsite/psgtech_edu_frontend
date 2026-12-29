@@ -3,7 +3,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Header from "../../components/Header.jsx";
-import { HODS } from "./Hoddata.js";
+import { HODS } from "../../data/Hoddata.js";
 
 /**
  * HeadsOfDepartments.jsx — "Head of the Departments" index, reached
